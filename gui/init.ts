@@ -1,7 +1,7 @@
 import plugin from "@opencode/plugin"
 import ui from "@opencode/ui"
 import { DEFAULT, SLIDER_MAX, SLIDER_MIN, defaultTrigger, fromPercent, thresholds } from "./thresholds"
-import { cacheShare, emptyStats, perSecond, tally, toolCalls, topTools, waitTime, writeTime, type Stats, type StoredMessage } from "./stats"
+import { cacheShare, emptyStats, perSecond, tally, toolCalls, topTools, unfinished, waitTime, writeTime, type Stats, type StoredMessage } from "./stats"
 
 interface Row { id: string; tokens: number }
 interface Group { id: string; tokens: number; count: number; items: { label: string; tokens: number }[] }
@@ -111,7 +111,7 @@ export default plugin.defineWindow((ctx) => {
   /** Reads the session's messages page by page; full pages are counted once and kept. */
   async function loadTotals(session: Session, force = false) {
     const id = key(session)
-    const version = versionOf(session)
+    const version = session.busy ? "" : versionOf(session)
     const previous = force ? undefined : totals.get(id)
     if (totals.get(id)?.loading || previous?.version === version) return
     if (totals.size > 20 && !previous) totals.clear()
@@ -128,6 +128,8 @@ export default plugin.defineWindow((ctx) => {
       entry.all = counted
       const next = res.json?.cursor?.next
       if (page.length < PAGE || typeof next !== "string") break
+      // A reply still being written must be counted again later.
+      if (page.some(unfinished)) break
       entry.done = counted
       entry.cursor = next
     }
@@ -518,10 +520,11 @@ export default plugin.defineWindow((ctx) => {
 
   /** Reads what the tab lacks for this state of the session; a failed read waits for the next change or Refresh. */
   function keepFresh(session: Session) {
-    if (session.busy) return
     const entry = entries.get(key(session))
-    if (entry?.version !== versionOf(session) && !entry?.loading) void load(session)
-    if (totals.get(key(session))?.version !== versionOf(session)) void loadTotals(session)
+    const all = totals.get(key(session))
+    // During a reply, one read is enough: everything is read again once it ends.
+    if (session.busy ? !entry : entry?.version !== versionOf(session) && !entry?.loading) void load(session)
+    if (session.busy ? !all : all?.version !== versionOf(session)) void loadTotals(session)
     if (entry?.model) void loadInfo(session, entry.model)
   }
 

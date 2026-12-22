@@ -1,6 +1,6 @@
 id = "context-panel"
 name = "Context Panel"
-version = "0.3.0"
+version = "0.3.1"
 contract = "1.22"
 entry = "init.ts"
 description = "Context by category, adjustable auto-compaction and performance stats"

@@ -59,6 +59,7 @@ function timing(out: Stats, m: StoredMessage) {
   }
 }
 
+export const unfinished = (m: StoredMessage) => m.type === "assistant" && !m.time?.completed
 export const waitTime = (s: Stats) => Object.values(s.speeds).reduce((a, x) => a + x.waitMs, 0)
 export const writeTime = (s: Stats) => Object.values(s.speeds).reduce((a, x) => a + x.writeMs, 0)
 export const perSecond = (tokens: number, ms: number): number | undefined => (ms > 0 && tokens > 0 ? (tokens * 1000) / ms : undefined)

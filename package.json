@@ -1,6 +1,6 @@
 {
   "name": "opencode-context-panel",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Context by category, adjustable auto-compaction and performance stats for OpenCode Desktop 2.6+",
   "license": "Apache-2.0",
   "repository": {
