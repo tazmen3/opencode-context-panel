@@ -1,0 +1,7 @@
+id = "context-panel"
+name = "Context Panel"
+version = "0.3.0"
+contract = "1.22"
+entry = "init.ts"
+description = "Context by category, adjustable auto-compaction and performance stats"
+capabilities = ["server-write"]

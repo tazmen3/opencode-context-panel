@@ -1,0 +1,31 @@
+{
+  "name": "opencode-context-panel",
+  "version": "0.3.0",
+  "description": "Context by category, adjustable auto-compaction and performance stats for OpenCode Desktop 2.6+",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tazmen3/opencode-context-panel.git"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./gui-experimental": "./gui/plugin.toml"
+  },
+  "files": [
+    "dist",
+    "gui"
+  ],
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=es2022 --main-fields=module,main --external:@opencode/* --outfile=dist/index.js && esbuild src/install.ts --bundle --platform=node --format=esm --target=es2022 --main-fields=module,main --external:@opencode/* --outfile=install.mjs",
+    "test": "node --test test/*.test.ts",
+    "check": "tsc -p . && tsc -p gui"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.6.7",
+    "@types/node": "^24",
+    "esbuild": "^0.27.0",
+    "jsonc-parser": "^3.3.1",
+    "typescript": "^5.9.0"
+  }
+}
