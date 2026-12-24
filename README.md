@@ -2,7 +2,7 @@
 
 [Français](README.fr.md)
 
-See what fills your context, choose when OpenCode compacts it, and check how fast your model really is. Inspired by the context view in Claude Code. Works with local and hosted models.
+An OpenCode plugin to see what fills your context, choose when OpenCode compacts it, and check how fast your model really is. Inspired by the context view in Claude Code. Works with local and hosted models.
 
 <p>
   <img src="docs/popover.png" width="300" alt="Small window: context used, broken down by category">
